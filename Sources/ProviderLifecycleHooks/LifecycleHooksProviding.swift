@@ -41,15 +41,19 @@ public struct WillSendToLLMContext: Sendable {
     /// 否则请求会超出模型窗口，而紧急重试也会带着同样超限的内容再次失败。
     /// 为 `nil` 表示调用方没有提供预算（保留不受限的旧行为）。
     public let injectedContentTokenBudget: Int?
+    /// 当前请求所属供应商的执行托管模式；Hook 据此判断是否参与（如外部托管下跳过原生专属注入）。
+    public let executionMode: LLMProviderExecutionMode
 
     public init(
         messages: [LLMMessage],
         conversationID: UUID,
-        injectedContentTokenBudget: Int? = nil
+        injectedContentTokenBudget: Int? = nil,
+        executionMode: LLMProviderExecutionMode = .native
     ) {
         self.messages = messages
         self.conversationID = conversationID
         self.injectedContentTokenBudget = injectedContentTokenBudget
+        self.executionMode = executionMode
     }
 }
 

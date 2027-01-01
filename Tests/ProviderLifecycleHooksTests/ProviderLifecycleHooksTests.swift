@@ -133,4 +133,17 @@ struct DefaultLifecycleHooksProviderTests {
         #expect(willCount == 1)
         #expect(didCount == 1)
     }
+
+    @Test("willSendToLLM 上下文默认原生模式并可显式携带外部托管模式")
+    func willSendContextCarriesExecutionMode() {
+        let defaultCtx = WillSendToLLMContext(messages: [], conversationID: UUID())
+        #expect(defaultCtx.executionMode == .native)
+
+        let externalCtx = WillSendToLLMContext(
+            messages: [],
+            conversationID: UUID(),
+            executionMode: .externalAgent
+        )
+        #expect(externalCtx.executionMode == .externalAgent)
+    }
 }
